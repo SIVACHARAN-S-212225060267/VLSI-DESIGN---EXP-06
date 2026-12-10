@@ -1,34 +1,60 @@
-# VLSI-DESIGN-EXP-06
+# Ex No: 06 - Design & Implementation of 1-Bit Full Adder Using Synopsys EDA Tools
 
-# Ex No: 06 - Design and Implementation of a 1-Bit Full Adder using Synopsys EDA Tools
-
-**Name:** Sivacharan S &nbsp;|&nbsp; **Reg. No:** 212225060267 &nbsp;|&nbsp; **Course:** VLSI Design Laboratory (B.E. ECE, Saveetha Engineering College)
+**Name:** Sivacharan S  |  **Register No.:** 212225060267  |  **Course:** VLSI Design
 
 ## Aim
-To design and implement a 1-bit CMOS full adder (mirror adder) using Synopsys EDA tools and verify its functionality through transient analysis.
+To design and implement a 1-bit Full Adder using Synopsys EDA tools and verify its functionality through transient analysis simulation.
 
 ## Tools Required
 
 ### Synopsys EDA Suite
-- Synopsys Custom Compiler – CMOS schematic design.
-- Synopsys PrimeWave Design Environment – simulation setup and waveform analysis.
-- Synopsys PrimeSim HSPICE / PrimeSim – circuit simulation.
+- Synopsys Custom Compiler – For CMOS schematic design.
+- Synopsys PrimeWave Design Environment – For simulation setup and waveform analysis.
+- Synopsys PrimeSim HSPICE / PrimeSim – For circuit simulation and analysis.
 
 ### Process Design Kit (PDK)
-- CMOS technology library (e.g. 180 nm / 45 nm node).
+- CMOS technology library (e.g., 180nm, 45nm node)
 
 ### Computer System
-- Minimum **4 GB RAM**, multi-core processor, Linux OS compatible with the Synopsys tools.
+- Minimum **4GB RAM** and a **multi-core processor**
+- Linux-based operating system compatible with the installed Synopsys tools.
 
-### Cross-check used for the results in this repository
-- `ngspice-42` with the generic 180 nm Level-1 models in `models.inc` (VDD = 1.8 V). The netlist is plain SPICE, so it can be run unchanged in PrimeSim HSPICE after pointing `.include` to the PDK models.
+## Procedure
+### 1. Launch Synopsys Custom Compiler Environment
+1. Open Synopsys Custom Compiler and set up the working library.
+2. Create a new design library and associate it with the appropriate CMOS technology PDK.
+3. Create a new schematic cell view for the CMOS circuit design.
 
-## Circuit description
-Mirror adder: CoB = ((A·B) + Cin·(A+B))', SB = (A·B·Cin + CoB·(A+B+Cin))', then COUT = CoB' and SUM = SB' (two output inverters). 28 transistors in total; the pull-up network has the same topology as the pull-down network (mirror).
+### 2. Schematic Design
+1. Select the required NMOS and PMOS transistors from the technology library based on the given Boolean expression.
+2. Connect the NMOS and PMOS transistors appropriately to implement the required pull-down and pull-up networks.
+3. Connect the transistor gate terminals to the corresponding input signals.
+4. Connect the supply terminals to VDD and GND, ensuring that the bulk terminals are connected to the appropriate supply potentials.
+5. Connect DC voltage sources (VDC) to provide the required supply voltage and pulse voltage sources (VPULSE) to apply the input signals.
+6. Connect the output terminal to the common node of the pull-up and pull-down networks.
+7. Save the schematic and perform Check and Save to verify the circuit connectivity.
 
-## Truth table
-| A | B | Cin | SUM | COUT |
-|---|---|---|---|---|
+### 3. Simulation
+1. Check the schematic for errors and verify the electrical connections.
+2. Create a testbench for the CMOS design.
+3. Launch Synopsys PrimeWave Design Environment.
+4. Select the appropriate simulator, such as PrimeSim HSPICE.
+5. Configure transient analysis to study the time-domain response.
+6. Set the simulation parameters, including supply voltage, input pulse period, rise time, fall time, and simulation stop time.
+7. Run the simulation and verify the simulation results.
+
+### 4. Waveform Analysis
+1. Observe the input and output voltage waveforms using the PrimeWave waveform viewer.
+2. Verify the circuit operation by comparing the output with the expected truth table.
+
+## Circuit Diagram
+<img width="712" height="433" alt="Full adder circuit" src="https://github.com/user-attachments/assets/ac1969f6-b2b5-4394-9dba-d457dfa5ebe9" />
+
+## Truth Table for 1-Bit Full Adder
+<img alt="Full adder truth table" src="https://github.com/user-attachments/assets/328fae3c-b83a-4cd6-b394-54323dc59673" />
+
+| A | B | Cin | Sum | Cout |
+|:---:|:---:|:---:|:---:|:---:|
 | 0 | 0 | 0 | 0 | 0 |
 | 0 | 0 | 1 | 1 | 0 |
 | 0 | 1 | 0 | 1 | 0 |
@@ -38,55 +64,83 @@ Mirror adder: CoB = ((A·B) + Cin·(A+B))', SB = (A·B·Cin + CoB·(A+B+Cin))', 
 | 1 | 1 | 0 | 0 | 1 |
 | 1 | 1 | 1 | 1 | 1 |
 
-## Procedure
+Sum = A ⊕ B ⊕ Cin, Cout = AB + BCin + ACin
 
-### 1. Launch Synopsys Custom Compiler
-1. Open Synopsys Custom Compiler and set up the working library.
-2. Create a new design library and attach the CMOS technology PDK.
-3. Create a new schematic cell view for the design.
+## Schematic Diagram
+### 1. Schematic of 1-Bit Full Adder
+<img width="712" height="337" alt="Schematic of full adder" src="https://github.com/user-attachments/assets/3e905133-3777-445a-9e2c-e1cb69b58c72" />
 
-### 2. Schematic design
-1. Build the carry stage: NMOS (A series B) ∥ (Cin series (A ∥ B)) with an identical PMOS network to VDD; output node `CoB`.
-2. Build the sum stage: NMOS (A–B–Cin series) ∥ (CoB series (A ∥ B ∥ Cin)) with an identical PMOS network; output node `SB`.
-3. Add an inverter on `CoB` (→ COUT) and on `SB` (→ SUM).
-4. Bulk of PMOS to VDD, bulk of NMOS to GND; add VDC and three VPULSE sources (A, B, Cin) and load capacitors.
+## HSPICE Netlist (equivalent of the schematic)
+Also available as [`netlist/full_adder_28t.sp`](netlist/full_adder_28t.sp). The generic level-1 models let it run standalone; in the lab, replace them with the PDK `.lib` include.
 
-### 3. Simulation
-1. Check and save the schematic; verify the electrical connections.
-2. Create a testbench (VDC supply + VPULSE sources, load capacitor on the output).
-3. Launch PrimeWave Design Environment and select PrimeSim HSPICE.
-4. Configure **transient analysis** (stop time, rise/fall time, pulse width and period as in the netlist).
-5. Run the simulation and view the waveforms.
+```spice
+* Ex 06 - 1-bit Full Adder, 28-transistor mirror adder
+*   COUT = AB + Cin(A+B)      SUM = ABC + COUT'(A+B+C)
+.option post
+.param supply=1.8
+* generic 180 nm level-1 models (replace with the PDK .lib include in the lab)
+.model nmos1 nmos level=1 vto=0.45  kp=170u lambda=0.05 gamma=0.4 phi=0.8
+.model pmos1 pmos level=1 vto=-0.45 kp=60u  lambda=0.05 gamma=0.4 phi=0.8
 
-### 4. Command used for the cross-check
+vdd vdd 0 'supply'
+va a 0 pulse(0 'supply' 40n 100p 100p 40n 80n)
+vb b 0 pulse(0 'supply' 20n 100p 100p 20n 40n)
+vc c 0 pulse(0 'supply' 10n 100p 100p 10n 20n)
+
+* ---- carry stage : cb = COUT' ----
+mn1 cb a n1 0 nmos1 w=2u l=0.18u
+mn2 n1 b 0  0 nmos1 w=2u l=0.18u
+mn3 cb c n2 0 nmos1 w=2u l=0.18u
+mn4 n2 a 0  0 nmos1 w=2u l=0.18u
+mn5 n2 b 0  0 nmos1 w=2u l=0.18u
+mp1 cb a p1  vdd pmos1 w=4u l=0.18u
+mp2 p1 b vdd vdd pmos1 w=4u l=0.18u
+mp3 cb c p2  vdd pmos1 w=4u l=0.18u
+mp4 p2 a vdd vdd pmos1 w=4u l=0.18u
+mp5 p2 b vdd vdd pmos1 w=4u l=0.18u
+
+* ---- sum stage : sb = SUM' ----
+mn6  sb a  n3 0 nmos1 w=3u l=0.18u
+mn7  n3 b  n4 0 nmos1 w=3u l=0.18u
+mn8  n4 c  0  0 nmos1 w=3u l=0.18u
+mn9  sb cb n5 0 nmos1 w=2u l=0.18u
+mn10 n5 a  0  0 nmos1 w=2u l=0.18u
+mn11 n5 b  0  0 nmos1 w=2u l=0.18u
+mn12 n5 c  0  0 nmos1 w=2u l=0.18u
+mp6  sb a  p3  vdd pmos1 w=6u l=0.18u
+mp7  p3 b  p4  vdd pmos1 w=6u l=0.18u
+mp8  p4 c  vdd vdd pmos1 w=6u l=0.18u
+mp9  sb cb p5  vdd pmos1 w=4u l=0.18u
+mp10 p5 a  vdd vdd pmos1 w=4u l=0.18u
+mp11 p5 b  vdd vdd pmos1 w=4u l=0.18u
+mp12 p5 c  vdd vdd pmos1 w=4u l=0.18u
+
+* ---- output inverters ----
+mps sum  sb vdd vdd pmos1 w=2u l=0.18u
+mns sum  sb 0   0   nmos1 w=1u l=0.18u
+mpc cout cb vdd vdd pmos1 w=2u l=0.18u
+mnc cout cb 0   0   nmos1 w=1u l=0.18u
+cls sum  0 10f
+clc cout 0 10f
+
+.tran 10p 80n
+.probe v(a) v(b) v(c) v(sum) v(cout)
+.end
 ```
-ngspice -b -o sim.log adder1bit.sp
-```
 
-## Files
-| File | Description |
-|---|---|
-| `adder1bit.sp` | SPICE netlist / testbench of the circuit |
-| `models.inc` | generic 180 nm MOS models |
-| `simulation_output.txt` | simulation report (same as below) |
+## Output
+### Transient Analysis Output
+<img width="931" height="467" alt="Transient analysis output 1" src="https://github.com/user-attachments/assets/e2d05621-8d77-4425-9354-bac9075b2d43" />
 
-## Circuit Diagram and Synopsys Custom Compiler Screenshots
+<img width="959" height="452" alt="Transient analysis output 2" src="https://github.com/user-attachments/assets/d8535c76-6abc-496f-88bb-cc7f1c9fce7b" />
 
-### Circuit Diagram
-<img width="712" height="433" alt="Circuit Diagram" src="https://github.com/user-attachments/assets/ac1969f6-b2b5-4394-9dba-d457dfa5ebe9" />
+### Simulated waveform (cross-check)
+![Simulated waveform](images/waveform.png)
 
-### Truth Table
-![Truth Table](https://github.com/user-attachments/assets/328fae3c-b83a-4cd6-b394-54323dc59673)
+*Simulated waveform of this circuit. It was produced by an ngspice cross-check run (netlist, models and full log in [`crosscheck/`](crosscheck/)); the cross-check uses its own device sizes, so absolute delays differ slightly from the HSPICE netlist above, while the logic behaviour is identical.*
 
-### Schematic of 1-Bit Full Adder
-<img width="712" height="337" alt="Schematic" src="https://github.com/user-attachments/assets/3e905133-3777-445a-9e2c-e1cb69b58c72" />
+<details><summary>Simulation log (functional check)</summary>
 
-### Transient Analysis Output (Synopsys)
-<img width="931" height="467" alt="Transient Output 1" src="https://github.com/user-attachments/assets/e2d05621-8d77-4425-9354-bac9075b2d43" />
-
-<img width="959" height="452" alt="Transient Output 2" src="https://github.com/user-attachments/assets/d8535c76-6abc-496f-88bb-cc7f1c9fce7b" />
-
-## Output (transient analysis)
 ```
 Ex 06 - 1-bit CMOS mirror Full Adder
 Simulator: ngspice-42 (generic 180 nm Level-1 models, VDD=1.8 V)
@@ -103,20 +157,19 @@ Simulator: ngspice-42 (generic 180 nm Level-1 models, VDD=1.8 V)
     1 |     1 |     1 |    1.800 |    1.800 |        1 |        1 | PASS
 
 Functional check: 8/8 input combinations PASS
+```
+</details>
 
-Digital waveform (1 ns per character, ▔ = logic 1, ▁ = logic 0)
-    A ▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔
-    B ▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔
-  Cin ▁▁▁▁▁▁▁▁▁▁▔▔▔▔▔▔▔▔▔▔▁▁▁▁▁▁▁▁▁▁▔▔▔▔▔▔▔▔▔▔▁▁▁▁▁▁▁▁▁▁▔▔▔▔▔▔▔▔▔▔▁▁▁▁▁▁▁▁▁▁▔▔▔▔▔▔▔▔▔▔
-  SUM ▁▁▁▁▁▁▁▁▁▁▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▁▁▁▁▁▁▁▁▁▁▔▔▔▔▔▔▔▔▔▔▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▔▔▔▔▔▔▔▔▔▔
- COUT ▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▔▔▔▔▔▔▔▔▔▔▁▁▁▁▁▁▁▁▁▁▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔
+## Repository Structure
+```
+.
+├── README.md
+├── netlist/        HSPICE netlist for the Synopsys flow (full_adder_28t.sp)
+├── images/         schematic and waveform images
+└── crosscheck/     ngspice cross-check: netlist, models and simulation log
 ```
 
-### Simulated waveform
-![Simulated waveform](images/waveform.png)
-
-*Generated from the simulation data in this repository (`simulation_output.txt`, ngspice).*
-
 ## Results
-1. The 1-bit full adder was designed using Synopsys EDA tools.
-2. SUM = A ⊕ B ⊕ Cin and COUT = AB + Cin(A+B) were verified for all 8 input combinations (8/8 PASS).
+1. Successfully designed the **1-bit Full Adder** schematic using **Synopsys EDA tools**.
+2. Performed **transient analysis**, verifying the Sum and Carry outputs against the truth table for all eight input combinations.
+3. Observed **correct logic switching behaviour** in response to the input signals.
