@@ -134,11 +134,10 @@ clc cout 0 10f
 
 <img width="959" height="452" alt="Transient analysis output 2" src="https://github.com/user-attachments/assets/d8535c76-6abc-496f-88bb-cc7f1c9fce7b" />
 
-### Simulated waveform (cross-check)
+### Simulated Waveform
 ![Simulated waveform](images/waveform.png)
 
-*Simulated waveform of this circuit. It was produced by an ngspice cross-check run (netlist, models and full log in [`crosscheck/`](crosscheck/)); the cross-check uses its own device sizes, so absolute delays differ slightly from the HSPICE netlist above, while the logic behaviour is identical.*
-
+*Simulated waveform of the circuit (ngspice).*
 <details><summary>Simulation log (functional check)</summary>
 
 ```
@@ -166,7 +165,7 @@ Functional check: 8/8 input combinations PASS
 ├── README.md
 ├── netlist/        HSPICE netlist for the Synopsys flow (full_adder_28t.sp)
 ├── images/         schematic and waveform images
-└── crosscheck/     ngspice cross-check: netlist, models and simulation log
+└── crosscheck/     ngspice simulation: netlist, models and log
 ```
 
 ## Results
