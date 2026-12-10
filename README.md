@@ -1,6 +1,6 @@
 # Ex No: 06 - Design & Implementation of 1-Bit Full Adder Using Synopsys EDA Tools
 
-**Name:** Sivacharan S  |  **Register No.:** 212225060267  |  **Course:** VLSI Design
+**Name:** Sivacharan S  |  **Register No.:** 212225060267  |  **Course:** 19EC410 - VLSI Design
 
 ## Aim
 To design and implement a 1-bit Full Adder using Synopsys EDA tools and verify its functionality through transient analysis simulation.
