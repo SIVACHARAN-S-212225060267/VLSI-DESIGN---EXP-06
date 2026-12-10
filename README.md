@@ -70,6 +70,22 @@ ngspice -b -o sim.log adder1bit.sp
 | `models.inc` | generic 180 nm MOS models |
 | `simulation_output.txt` | simulation report (same as below) |
 
+## Circuit Diagram and Synopsys Custom Compiler Screenshots
+
+### Circuit Diagram
+<img width="712" height="433" alt="Circuit Diagram" src="https://github.com/user-attachments/assets/ac1969f6-b2b5-4394-9dba-d457dfa5ebe9" />
+
+### Truth Table
+![Truth Table](https://github.com/user-attachments/assets/328fae3c-b83a-4cd6-b394-54323dc59673)
+
+### Schematic of 1-Bit Full Adder
+<img width="712" height="337" alt="Schematic" src="https://github.com/user-attachments/assets/3e905133-3777-445a-9e2c-e1cb69b58c72" />
+
+### Transient Analysis Output (Synopsys)
+<img width="931" height="467" alt="Transient Output 1" src="https://github.com/user-attachments/assets/e2d05621-8d77-4425-9354-bac9075b2d43" />
+
+<img width="959" height="452" alt="Transient Output 2" src="https://github.com/user-attachments/assets/d8535c76-6abc-496f-88bb-cc7f1c9fce7b" />
+
 ## Output (transient analysis)
 ```
 Ex 06 - 1-bit CMOS mirror Full Adder
@@ -95,6 +111,11 @@ Digital waveform (1 ns per character, ▔ = logic 1, ▁ = logic 0)
   SUM ▁▁▁▁▁▁▁▁▁▁▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▁▁▁▁▁▁▁▁▁▁▔▔▔▔▔▔▔▔▔▔▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▔▔▔▔▔▔▔▔▔▔
  COUT ▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▔▔▔▔▔▔▔▔▔▔▁▁▁▁▁▁▁▁▁▁▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔
 ```
+
+### Simulated waveform
+![Simulated waveform](images/waveform.png)
+
+*Generated from the simulation data in this repository (`simulation_output.txt`, ngspice).*
 
 ## Results
 1. The 1-bit full adder was designed using Synopsys EDA tools.
